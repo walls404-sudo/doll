@@ -3,25 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>404 Walls — Cracked Doll Eyes Lock (89)</title>
+  <title>404 Walls — Doll Eyes Lock (89)</title>
   <style>
-    :root {
-      --bg-black: #050506;
-      --clay-light: #e2cfc0;
-      --clay-mid: #cbb19c;
-      --clay-dark: #9c7e67;
-      --cavity-deep: #140e0b;
-      --cavity-rim: #8f653c;
-      --crack-ink: #36251d;
-      --iris-blue: #1f5f8b;
-      --iris-deep: #0e2c42;
-      --lip-red: #8e3927;
-      --shirt-olive: #9c9c82;
-      --shirt-shadow: #6f705a;
-      --ok-glow: #7be09c;
-      --err-glow: #e06c6c;
-    }
-
     * {
       box-sizing: border-box;
       user-select: none;
@@ -34,52 +17,53 @@
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      background: var(--bg-black);
-      color: #f3ece4;
+      background: #040405;
+      color: #f4ece3;
       font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
       padding: 20px;
-      overflow-x: hidden;
     }
 
-    .top-tag {
+    .title {
       font-size: 0.75rem;
       letter-spacing: 0.25em;
       text-transform: uppercase;
-      color: #8c8279;
+      color: #968c82;
       margin-bottom: 14px;
     }
 
-    .stage {
+    .wrapper {
       display: flex;
       flex-direction: column;
       align-items: center;
       gap: 14px;
     }
 
-    .doll-svg-wrap {
-      width: 350px;
-      max-width: 92vw;
+    .photo-box {
       position: relative;
+      width: 340px;
+      max-width: 92vw;
+      border-radius: 10px;
+      overflow: hidden;
       cursor: pointer;
-      filter: drop-shadow(0 24px 48px rgba(0, 0, 0, 0.95));
-      transition: transform 0.2s ease, filter 0.35s ease;
+      box-shadow: 0 24px 55px rgba(0, 0, 0, 0.95);
+      transition: transform 0.2s ease, box-shadow 0.35s ease;
     }
 
-    .doll-svg-wrap:active {
+    .photo-box:active {
       transform: scale(0.99);
     }
 
-    .doll-svg-wrap.shake {
-      animation: dollShake 0.35s ease;
+    .photo-box.shake {
+      animation: shakeAnim 0.35s ease;
     }
 
-    .doll-svg-wrap.unlocked {
-      filter:
-        drop-shadow(0 0 26px rgba(123, 224, 156, 0.28))
-        drop-shadow(0 24px 48px rgba(0, 0, 0, 0.95));
+    .photo-box.unlocked {
+      box-shadow:
+        0 0 28px rgba(126, 226, 159, 0.28),
+        0 24px 55px rgba(0, 0, 0, 0.95);
     }
 
-    @keyframes dollShake {
+    @keyframes shakeAnim {
       0%, 100% { transform: translateX(0); }
       20% { transform: translateX(-7px); }
       40% { transform: translateX(7px); }
@@ -87,56 +71,79 @@
       80% { transform: translateX(5px); }
     }
 
-    svg.doll-art {
+    .photo-box img {
       width: 100%;
       height: auto;
       display: block;
     }
 
-    /* أزرار التحكم بالرقم الدوّار فوق وتحت كل عين */
-    .eye-dial-controls {
+    /* موضع كل عين فوق صورة الدمية */
+    .eye-slot {
       position: absolute;
-      inset: 0;
-      pointer-events: none;
+      top: 46.8%;
+      transform: translate(-50%, -50%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+      z-index: 3;
     }
 
-    .dial-btn {
-      position: absolute;
-      width: 34px;
-      height: 20px;
-      border-radius: 6px;
-      border: 1px solid rgba(255, 245, 235, 0.28);
-      background: rgba(14, 12, 11, 0.72);
-      color: #f6efe6;
-      font-size: 0.65rem;
+    .eye-slot.left {
+      left: 39.2%;
+    }
+
+    .eye-slot.right {
+      left: 62.6%;
+    }
+
+    .step-btn {
+      width: 28px;
+      height: 15px;
+      border: 1px solid rgba(255, 250, 242, 0.35);
+      border-radius: 4px;
+      background: rgba(10, 10, 12, 0.72);
+      color: #fff;
+      font-size: 0.58rem;
       line-height: 1;
       cursor: pointer;
-      pointer-events: auto;
-      transition: background 0.15s ease, transform 0.12s ease;
+      padding: 0;
     }
 
-    .dial-btn:hover {
-      background: rgba(36, 30, 27, 0.92);
+    .step-btn:hover {
+      background: rgba(25, 25, 28, 0.92);
     }
 
-    .dial-btn:active {
-      transform: translateX(-50%) scale(0.93);
+    .eye-dial {
+      width: 44px;
+      height: 28px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 50% 45%, rgba(16, 48, 74, 0.88), rgba(6, 14, 22, 0.94));
+      border: 1.5px solid rgba(255, 255, 255, 0.45);
+      box-shadow:
+        inset 0 2px 6px rgba(0, 0, 0, 0.9),
+        0 0 8px rgba(0, 0, 0, 0.75);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: "Courier New", Courier, monospace;
+      font-size: 1.05rem;
+      font-weight: 800;
+      color: #ffffff;
+      cursor: ns-resize;
+      text-shadow: 0 1px 4px rgba(0, 0, 0, 0.95);
+      transition: border-color 0.25s ease, box-shadow 0.25s ease;
     }
 
-    /* مواضع أزرار العين اليسرى والعين اليمنى داخل الإطار */
-    .left-up    { left: 39%; top: 37.5%; transform: translateX(-50%); }
-    .left-down  { left: 39%; top: 53.5%; transform: translateX(-50%); }
-    .right-up   { left: 62.5%; top: 37.5%; transform: translateX(-50%); }
-    .right-down { left: 62.5%; top: 53.5%; transform: translateX(-50%); }
-
-    .left-up:active, .left-down:active,
-    .right-up:active, .right-down:active {
-      transform: translateX(-50%) scale(0.92);
+    .photo-box.unlocked .eye-dial {
+      border-color: #7ee29f;
+      box-shadow:
+        0 0 12px rgba(126, 226, 159, 0.55),
+        inset 0 2px 6px rgba(0, 0, 0, 0.85);
     }
 
-    /* لوحة الفتح وإظهار hi */
-    .panel {
-      width: 310px;
+    .controls {
+      width: 300px;
       max-width: 90vw;
       display: flex;
       flex-direction: column;
@@ -147,212 +154,96 @@
     .open-btn {
       width: 100%;
       padding: 10px 14px;
-      border-radius: 10px;
-      border: 1px solid #443b35;
+      border-radius: 8px;
+      border: 1px solid #49413b;
       background: #141211;
-      color: #efe6dc;
+      color: #f2e8dd;
       font-size: 0.82rem;
       font-weight: 700;
-      letter-spacing: 0.18em;
+      letter-spacing: 0.16em;
       text-transform: uppercase;
       cursor: pointer;
-      transition: all 0.2s ease;
     }
 
     .open-btn:hover {
       background: #1f1b19;
-      border-color: #7c6a5d;
     }
 
-    .hi-box {
+    .reveal {
       width: 100%;
-      min-height: 46px;
-      border-radius: 10px;
+      min-height: 44px;
+      border-radius: 8px;
       background: #0c0b0b;
-      border: 1px dashed #342d29;
+      border: 1px dashed #352e2a;
       display: flex;
       align-items: center;
       justify-content: center;
       font-family: "Courier New", Courier, monospace;
-      font-size: 1.5rem;
+      font-size: 1.45rem;
       font-weight: 800;
       letter-spacing: 0.2em;
-      color: #7d736b;
+      color: #7e746c;
       transition: all 0.3s ease;
     }
 
-    .doll-svg-wrap.unlocked + .panel .hi-box {
+    .photo-box.unlocked + .controls .reveal {
       border-style: solid;
-      border-color: rgba(123, 224, 156, 0.65);
-      background: rgba(123, 224, 156, 0.1);
-      color: var(--ok-glow);
-      text-shadow: 0 0 14px rgba(123, 224, 156, 0.45);
+      border-color: rgba(126, 226, 159, 0.65);
+      background: rgba(126, 226, 159, 0.1);
+      color: #7ee29f;
+      text-shadow: 0 0 14px rgba(126, 226, 159, 0.45);
     }
 
-    .help {
-      font-size: 0.76rem;
-      color: #887e75;
+    .tip {
+      font-size: 0.75rem;
+      color: #8c8279;
       text-align: center;
-      line-height: 1.55;
+      line-height: 1.5;
     }
   </style>
 </head>
 <body>
-  <div class="top-tag">404 Walls // Doll Puzzle</div>
+  <div class="title">404 Walls // Doll Eyes Lock</div>
 
-  <div class="stage">
-    <div class="doll-svg-wrap" id="dollWrap" title="Click the doll to open">
-      <svg class="doll-art" viewBox="0 0 400 520" xmlns="http://www.w3.org/2000/svg">
-        <defs>
-          <radialGradient id="headGrad" cx="48%" cy="46%" r="55%">
-            <stop offset="0%" stop-color="#ebd8c8" />
-            <stop offset="65%" stop-color="#d2b8a3" />
-            <stop offset="100%" stop-color="#9e7f67" />
-          </radialGradient>
+  <div class="wrapper">
+    <div class="photo-box" id="photoBox" title="Click to open">
+      <img id="dollImg" src="1000073678_2.jpg" alt="Cracked Doll" />
 
-          <radialGradient id="irisGrad" cx="45%" cy="42%" r="55%">
-            <stop offset="0%" stop-color="#0c151d" />
-            <stop offset="32%" stop-color="#1b4f74" />
-            <stop offset="78%" stop-color="#2e79a8" />
-            <stop offset="100%" stop-color="#0a1924" />
-          </radialGradient>
+      <div class="eye-slot left">
+        <button type="button" class="step-btn" id="lUp" aria-label="Left eye up">▲</button>
+        <div class="eye-dial" id="dialLeft">0</div>
+        <button type="button" class="step-btn" id="lDown" aria-label="Left eye down">▼</button>
+      </div>
 
-          <linearGradient id="shirtGrad" x1="0%" y1="0%" x2="0%" y2="100%">
-            <stop offset="0%" stop-color="#a5a48a" />
-            <stop offset="100%" stop-color="#6e6f58" />
-          </linearGradient>
-
-          <clipPath id="leftEyeClip">
-            <ellipse cx="156" cy="248" rx="33" ry="21" />
-          </clipPath>
-
-          <clipPath id="rightEyeClip">
-            <ellipse cx="250" cy="248" rx="33" ry="21" />
-          </clipPath>
-        </defs>
-
-        <!-- خلفية سوداء مطابقة للصورة -->
-        <rect width="400" height="520" fill="#050506" />
-
-        <!-- القماش القديم أسفل العنق -->
-        <path d="M55 445 Q115 412 162 418 L244 418 Q295 412 355 450 L375 520 L35 520 Z" fill="url(#shirtGrad)" />
-        <path d="M95 432 Q125 462 118 520 M295 432 Q272 465 282 520 M198 430 L202 520"
-              stroke="#555643" stroke-width="2" fill="none" opacity="0.65" />
-
-        <!-- الرقبة -->
-        <path d="M158 382 L158 432 Q203 446 248 432 L248 382 Z" fill="#b39278" stroke="#473327" stroke-width="2" />
-
-        <!-- رأس الدمية المتشقق -->
-        <path d="M92 212
-                 Q88 122 152 68
-                 Q212 24 276 66
-                 Q322 102 318 195
-                 Q326 285 294 348
-                 Q262 406 203 410
-                 Q144 406 112 348
-                 Q84 294 92 212 Z"
-              fill="url(#headGrad)" stroke="#3d2a20" stroke-width="2.5" />
-
-        <!-- الفتحة المكسورة في أعلى الرأس -->
-        <path d="M114 148
-                 L104 126 L124 106 L118 82 L145 58 L178 44 L214 40 L248 52 L276 74
-                 L296 98 L286 116 L304 134 L288 150 L264 138 L238 144 L212 134
-                 L184 148 L156 154 L132 172 L114 166 Z"
-              fill="#120c09" stroke="#8f643b" stroke-width="4" stroke-linejoin="round" />
-
-        <!-- حواف الكسر الرملية/الخزفية السميكة -->
-        <path d="M114 148 L104 126 L124 106 L118 82 L145 58 L178 44 L214 40 L248 52 L276 74 L296 98 L286 116 L304 134 L288 150 L264 138 L238 144 L212 134 L184 148 L156 154 L132 172 L114 166"
-              fill="none" stroke="#a6794d" stroke-width="2.2" opacity="0.85" />
-
-        <!-- صدع الكسر الممتد نحو العين اليسرى -->
-        <path d="M132 172 L144 205 L134 228 L152 245 L142 272 L162 298"
-              fill="none" stroke="#2c1d16" stroke-width="3.2" stroke-linecap="round" />
-
-        <!-- العين اليسرى (رقم 0-9 دوار داخل القزحية الزرقاء) -->
-        <g class="eye-dial-zone" data-eye="0" style="cursor: ns-resize;">
-          <ellipse cx="156" cy="248" rx="34" ry="22" fill="#efe7da" stroke="#3b281e" stroke-width="2.5" />
-          <g clip-path="url(#leftEyeClip)">
-            <circle cx="156" cy="248" r="18" fill="url(#irisGrad)" />
-            <text id="digitLeft" x="156" y="255" text-anchor="middle"
-                  fill="#ffffff" font-family="Courier New, monospace" font-size="22" font-weight="800">0</text>
-            <ellipse cx="146" cy="239" rx="5.5" ry="3.5" transform="rotate(-25 146 239)" fill="#ffffff" opacity="0.75" />
-            <!-- جفون تفتح عند النجاح -->
-            <rect id="lidTopLeft" x="120" y="224" width="72" height="10" fill="#cbb099" opacity="0.75" />
-            <rect id="lidBotLeft" x="120" y="260" width="72" height="10" fill="#b8987e" opacity="0.75" />
-          </g>
-        </g>
-
-        <!-- العين اليمنى (رقم 0-9 دوار داخل القزحية الزرقاء) -->
-        <g class="eye-dial-zone" data-eye="1" style="cursor: ns-resize;">
-          <ellipse cx="250" cy="248" rx="34" ry="22" fill="#efe7da" stroke="#3b281e" stroke-width="2.5" />
-          <g clip-path="url(#rightEyeClip)">
-            <circle cx="250" cy="248" r="18" fill="url(#irisGrad)" />
-            <text id="digitRight" x="250" y="255" text-anchor="middle"
-                  fill="#ffffff" font-family="Courier New, monospace" font-size="22" font-weight="800">0</text>
-            <ellipse cx="240" cy="239" rx="5.5" ry="3.5" transform="rotate(-25 240 239)" fill="#ffffff" opacity="0.75" />
-            <rect id="lidTopRight" x="214" y="224" width="72" height="10" fill="#cbb099" opacity="0.75" />
-            <rect id="lidBotRight" x="214" y="260" width="72" height="10" fill="#b8987e" opacity="0.75" />
-          </g>
-        </g>
-
-        <!-- الأنف -->
-        <path d="M198 252 Q188 282 184 294 Q198 304 218 296 Q214 278 208 254"
-              fill="#d6bba4" stroke="#473327" stroke-width="2" stroke-linejoin="round" />
-        <circle cx="191" cy="295" r="3" fill="#3a271e" />
-        <circle cx="211" cy="295" r="3" fill="#3a271e" />
-
-        <!-- الشفتان الحمراوان -->
-        <path d="M174 334 Q190 323 203 328 Q216 323 232 334 Q216 352 203 351 Q190 352 174 334 Z"
-              fill="#8e3927" stroke="#3d1c14" stroke-width="1.8" />
-        <path d="M176 334 Q203 338 230 334" stroke="#2c110b" stroke-width="1.8" fill="none" />
-
-        <!-- شبكة التشققات المتفرعة على الوجه -->
-        <g stroke="#38261d" stroke-width="1.4" fill="none" stroke-linecap="round" opacity="0.82">
-          <path d="M286 116 L266 155 L284 185 L262 212" />
-          <path d="M115 215 L135 232 M284 185 L312 198 M284 252 L315 258" />
-          <path d="M122 292 L156 306 L178 325" />
-          <path d="M255 282 L272 308 L254 338 L275 362" />
-          <path d="M145 365 L176 355 L195 385 L232 378" />
-          <path d="M238 306 Q254 292 268 306 Q266 326 246 325 Z" />
-        </g>
-      </svg>
-
-      <!-- أزرار تحريك كل عين للأعلى أو الأسفل -->
-      <div class="eye-dial-controls">
-        <button type="button" class="dial-btn left-up" id="leftUp" aria-label="Left eye up">▲</button>
-        <button type="button" class="dial-btn left-down" id="leftDown" aria-label="Left eye down">▼</button>
-        <button type="button" class="dial-btn right-up" id="rightUp" aria-label="Right eye up">▲</button>
-        <button type="button" class="dial-btn right-down" id="rightDown" aria-label="Right eye down">▼</button>
+      <div class="eye-slot right">
+        <button type="button" class="step-btn" id="rUp" aria-label="Right eye up">▲</button>
+        <div class="eye-dial" id="dialRight">0</div>
+        <button type="button" class="step-btn" id="rDown" aria-label="Right eye down">▼</button>
       </div>
     </div>
 
-    <div class="panel">
+    <div class="controls">
       <button type="button" class="open-btn" id="openBtn">Press to Open</button>
-      <div class="hi-box" id="hiBox">••</div>
-      <div class="help">
-        Scroll or drag on either eye (0–9), or use ▲ / ▼.<br />
-        Set left = <strong>8</strong> and right = <strong>9</strong>, then click the doll.
+      <div class="reveal" id="revealBox">••</div>
+      <div class="tip">
+        Scroll, drag up/down, or click ▲ / ▼ on each eye (0–9).<br />
+        Set left = <strong>8</strong> and right = <strong>9</strong>, then click to open.
       </div>
     </div>
   </div>
 
   <script>
     const TARGET = [8, 9];
-    const values = [0, 0];
+    const digits = [0, 0];
 
-    const dollWrap = document.getElementById("dollWrap");
-    const digitLeft = document.getElementById("digitLeft");
-    const digitRight = document.getElementById("digitRight");
+    const photoBox = document.getElementById("photoBox");
+    const dialLeft = document.getElementById("dialLeft");
+    const dialRight = document.getElementById("dialRight");
     const openBtn = document.getElementById("openBtn");
-    const hiBox = document.getElementById("hiBox");
-
-    const lidTopLeft = document.getElementById("lidTopLeft");
-    const lidBotLeft = document.getElementById("lidBotLeft");
-    const lidTopRight = document.getElementById("lidTopRight");
-    const lidBotRight = document.getElementById("lidBotRight");
+    const revealBox = document.getElementById("revealBox");
 
     let audioCtx = null;
-    function tick(freq = 540, dur = 0.04) {
+    function playTick(freq = 540, dur = 0.04) {
       try {
         if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
         const osc = audioCtx.createOscillator();
@@ -368,86 +259,78 @@
       } catch (_) {}
     }
 
-    function setLidsOpen(isOpen) {
-      const h = isOpen ? "2" : "10";
-      lidTopLeft.setAttribute("height", h);
-      lidBotLeft.setAttribute("height", h);
-      lidTopRight.setAttribute("height", h);
-      lidBotRight.setAttribute("height", h);
-    }
-
-    function renderDigits() {
-      digitLeft.textContent = values[0];
-      digitRight.textContent = values[1];
-      if (dollWrap.classList.contains("unlocked")) {
-        dollWrap.classList.remove("unlocked");
-        hiBox.textContent = "••";
-        setLidsOpen(false);
+    function updateView() {
+      dialLeft.textContent = digits[0];
+      dialRight.textContent = digits[1];
+      if (photoBox.classList.contains("unlocked")) {
+        photoBox.classList.remove("unlocked");
+        revealBox.textContent = "••";
       }
     }
 
-    function stepEye(index, delta) {
-      values[index] = (values[index] + delta + 10) % 10;
-      tick(delta > 0 ? 640 : 450, 0.038);
-      renderDigits();
+    function stepDigit(index, delta) {
+      digits[index] = (digits[index] + delta + 10) % 10;
+      playTick(delta > 0 ? 640 : 450, 0.038);
+      updateView();
     }
 
-    document.getElementById("leftUp").addEventListener("click", (e) => { e.stopPropagation(); stepEye(0, 1); });
-    document.getElementById("leftDown").addEventListener("click", (e) => { e.stopPropagation(); stepEye(0, -1); });
-    document.getElementById("rightUp").addEventListener("click", (e) => { e.stopPropagation(); stepEye(1, 1); });
-    document.getElementById("rightDown").addEventListener("click", (e) => { e.stopPropagation(); stepEye(1, -1); });
-
-    document.querySelectorAll(".eye-dial-zone").forEach((zone) => {
-      const idx = Number(zone.dataset.eye);
-
-      zone.addEventListener("wheel", (e) => {
+    function bindDial(el, index) {
+      el.addEventListener("wheel", (e) => {
         e.preventDefault();
         e.stopPropagation();
-        stepEye(idx, e.deltaY < 0 ? 1 : -1);
+        stepDigit(index, e.deltaY < 0 ? 1 : -1);
       }, { passive: false });
 
       let startY = null;
-      zone.addEventListener("pointerdown", (e) => {
+      el.addEventListener("pointerdown", (e) => {
         e.stopPropagation();
         startY = e.clientY;
-        zone.setPointerCapture(e.pointerId);
+        el.setPointerCapture(e.pointerId);
       });
 
-      zone.addEventListener("pointermove", (e) => {
+      el.addEventListener("pointermove", (e) => {
         if (startY === null) return;
         const diff = startY - e.clientY;
         if (Math.abs(diff) >= 16) {
-          stepEye(idx, diff > 0 ? 1 : -1);
+          stepDigit(index, diff > 0 ? 1 : -1);
           startY = e.clientY;
         }
       });
 
-      zone.addEventListener("pointerup", () => { startY = null; });
-    });
+      el.addEventListener("pointerup", () => {
+        startY = null;
+      });
+    }
 
-    function unlockCheck() {
-      if (values[0] === TARGET[0] && values[1] === TARGET[1]) {
-        dollWrap.classList.remove("shake");
-        dollWrap.classList.add("unlocked");
-        setLidsOpen(true);
-        hiBox.textContent = "hi";
-        tick(760, 0.08);
-        setTimeout(() => tick(1020, 0.14), 85);
+    bindDial(dialLeft, 0);
+    bindDial(dialRight, 1);
+
+    document.getElementById("lUp").addEventListener("click", (e) => { e.stopPropagation(); stepDigit(0, 1); });
+    document.getElementById("lDown").addEventListener("click", (e) => { e.stopPropagation(); stepDigit(0, -1); });
+    document.getElementById("rUp").addEventListener("click", (e) => { e.stopPropagation(); stepDigit(1, 1); });
+    document.getElementById("rDown").addEventListener("click", (e) => { e.stopPropagation(); stepDigit(1, -1); });
+
+    function checkUnlock() {
+      if (digits[0] === TARGET[0] && digits[1] === TARGET[1]) {
+        photoBox.classList.remove("shake");
+        photoBox.classList.add("unlocked");
+        revealBox.textContent = "hi";
+        playTick(760, 0.08);
+        setTimeout(() => playTick(1020, 0.14), 85);
       } else {
-        dollWrap.classList.remove("unlocked");
-        setLidsOpen(false);
-        hiBox.textContent = "••";
-        tick(210, 0.09);
-        dollWrap.classList.remove("shake");
-        void dollWrap.offsetWidth;
-        dollWrap.classList.add("shake");
+        photoBox.classList.remove("unlocked");
+        revealBox.textContent = "••";
+        playTick(210, 0.09);
+        photoBox.classList.remove("shake");
+        void photoBox.offsetWidth;
+        photoBox.classList.add("shake");
       }
     }
 
-    dollWrap.addEventListener("click", unlockCheck);
+    photoBox.addEventListener("click", checkUnlock);
     openBtn.addEventListener("click", (e) => {
       e.stopPropagation();
-      unlockCheck();
+      checkUnlock();
     });
   </script>
 </body>
