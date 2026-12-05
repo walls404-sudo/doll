@@ -1,0 +1,594 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>404 Walls — Realistic Doll Eyes Lock</title>
+  <style>
+    :root {
+      --bg-void: #090a0c;
+      --porcelain-light: #efe3d5;
+      --porcelain-mid: #d6c0aa;
+      --porcelain-shadow: #9b7f69;
+      --crevice: #3a2921;
+      --iris-deep: #1e2d3d;
+      --iris-mid: #3a546d;
+      --iris-rim: #10161d;
+      --accent-glow: #e8dccb;
+      --accent-err: #e06c6c;
+    }
+
+    * {
+      box-sizing: border-box;
+      user-select: none;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      background:
+        radial-gradient(circle at 50% 35%, rgba(155, 127, 105, 0.14), transparent 62%),
+        linear-gradient(180deg, #060708 0%, var(--bg-void) 100%);
+      color: var(--porcelain-light);
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      padding: 24px;
+    }
+
+    .header-label {
+      font-size: 0.78rem;
+      letter-spacing: 0.28em;
+      text-transform: uppercase;
+      color: #9c8f84;
+      margin-bottom: 24px;
+    }
+
+    /* وجه الدمية الخزفي الواقعي */
+    .doll-face {
+      width: 390px;
+      max-width: 95vw;
+      background:
+        radial-gradient(circle at 50% 28%, var(--porcelain-light) 0%, var(--porcelain-mid) 58%, var(--porcelain-shadow) 100%);
+      border-radius: 150px 150px 185px 185px;
+      padding: 46px 28px 42px;
+      position: relative;
+      box-shadow:
+        inset 0 10px 24px rgba(255, 250, 244, 0.55),
+        inset 0 -18px 34px rgba(58, 41, 33, 0.55),
+        0 28px 65px rgba(0, 0, 0, 0.88);
+      border: 1px solid rgba(255, 245, 232, 0.28);
+      cursor: pointer;
+      transition: transform 0.2s ease, box-shadow 0.4s ease;
+    }
+
+    .doll-face::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      background-image:
+        radial-gradient(rgba(74, 52, 42, 0.08) 1px, transparent 0),
+        radial-gradient(rgba(255, 255, 255, 0.12) 1px, transparent 0);
+      background-size: 6px 6px, 11px 11px;
+      background-position: 0 0, 3px 3px;
+      pointer-events: none;
+      opacity: 0.75;
+    }
+
+    .doll-face.shake {
+      animation: faceShake 0.36s ease;
+      box-shadow:
+        inset 0 10px 24px rgba(255, 250, 244, 0.45),
+        inset 0 -18px 34px rgba(58, 41, 33, 0.6),
+        0 0 28px rgba(224, 108, 108, 0.35),
+        0 28px 65px rgba(0, 0, 0, 0.9);
+    }
+
+    .doll-face.unlocked {
+      box-shadow:
+        inset 0 10px 24px rgba(255, 250, 244, 0.65),
+        inset 0 -18px 34px rgba(58, 41, 33, 0.45),
+        0 0 38px rgba(232, 220, 203, 0.26),
+        0 28px 65px rgba(0, 0, 0, 0.88);
+    }
+
+    @keyframes faceShake {
+      0%, 100% { transform: translateX(0); }
+      20% { transform: translateX(-7px); }
+      40% { transform: translateX(7px); }
+      60% { transform: translateX(-5px); }
+      80% { transform: translateX(5px); }
+    }
+
+    /* حواجب مرسومة بدقة خزفية */
+    .brows {
+      display: flex;
+      justify-content: space-around;
+      padding: 0 14px;
+      margin-bottom: 12px;
+    }
+
+    .brow {
+      width: 84px;
+      height: 14px;
+      border-top: 3.5px solid #4c362c;
+      border-radius: 50% 50% 0 0;
+      opacity: 0.78;
+      filter: blur(0.25px);
+    }
+
+    .brow.left { transform: rotate(-6deg); }
+    .brow.right { transform: rotate(6deg); }
+
+    /* صف العينين */
+    .eyes-row {
+      display: flex;
+      justify-content: center;
+      gap: 24px;
+      position: relative;
+      z-index: 2;
+    }
+
+    .eye-unit {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .dial-arrow {
+      width: 44px;
+      height: 22px;
+      border: 1px solid rgba(58, 41, 33, 0.35);
+      border-radius: 999px;
+      background: rgba(58, 41, 33, 0.12);
+      color: var(--crevice);
+      font-size: 0.68rem;
+      line-height: 1;
+      cursor: pointer;
+      transition: background 0.15s ease, transform 0.12s ease;
+    }
+
+    .dial-arrow:hover {
+      background: rgba(58, 41, 33, 0.24);
+    }
+
+    .dial-arrow:active {
+      transform: scale(0.94);
+    }
+
+    /* مقلة العين الزجاجية الواقعية */
+    .eye-socket {
+      width: 124px;
+      height: 86px;
+      border-radius: 50% / 56%;
+      position: relative;
+      overflow: hidden;
+      background:
+        radial-gradient(circle at 50% 45%, #fbf8f3 0%, #e7dfd3 72%, #b9a794 100%);
+      box-shadow:
+        inset 0 6px 14px rgba(24, 15, 12, 0.65),
+        inset 0 -6px 12px rgba(24, 15, 12, 0.45),
+        0 2px 6px rgba(255, 250, 244, 0.5);
+      border: 2px solid #5a4034;
+      cursor: ns-resize;
+    }
+
+    /* القزحية والحدقة */
+    .iris-group {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.35s ease;
+    }
+
+    .iris {
+      width: 58px;
+      height: 58px;
+      border-radius: 50%;
+      background:
+        radial-gradient(circle at 50% 50%, var(--iris-rim) 0 24%, var(--iris-deep) 25% 66%, var(--iris-mid) 78%, var(--iris-rim) 96%);
+      box-shadow:
+        inset 0 0 8px rgba(0, 0, 0, 0.8),
+        0 0 6px rgba(0, 0, 0, 0.45);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+    }
+
+    /* خطوط القزحية الدقيقة */
+    .iris::before {
+      content: "";
+      position: absolute;
+      inset: 4px;
+      border-radius: 50%;
+      background: repeating-conic-gradient(
+        rgba(255, 255, 255, 0.08) 0deg 6deg,
+        transparent 6deg 12deg
+      );
+      pointer-events: none;
+    }
+
+    /* الرقم الدوّار داخل العين */
+    .eye-digit {
+      position: relative;
+      z-index: 3;
+      font-family: "Courier New", Courier, monospace;
+      font-size: 1.55rem;
+      font-weight: 800;
+      color: #fffdf9;
+      text-shadow:
+        0 0 8px rgba(0, 0, 0, 0.95),
+        0 2px 4px rgba(0, 0, 0, 0.9);
+      transition: transform 0.16s ease;
+    }
+
+    /* بريق الزجاج الواقعي */
+    .glass-glint {
+      position: absolute;
+      top: 16px;
+      left: 26px;
+      width: 18px;
+      height: 11px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.78);
+      transform: rotate(-28deg);
+      pointer-events: none;
+      z-index: 4;
+      filter: blur(0.4px);
+    }
+
+    .glass-glint-sm {
+      position: absolute;
+      bottom: 20px;
+      right: 30px;
+      width: 7px;
+      height: 5px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.45);
+      pointer-events: none;
+      z-index: 4;
+    }
+
+    /* الجفن العلوي والسفلي المتحرك */
+    .eyelid-top,
+    .eyelid-bottom {
+      position: absolute;
+      left: -6%;
+      width: 112%;
+      background: linear-gradient(180deg, #e7d5c1 0%, #c7ab91 85%, #8c6a55 100%);
+      z-index: 5;
+      pointer-events: none;
+      transition: height 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .eyelid-top {
+      top: -2px;
+      height: 54%;
+      border-bottom: 3px solid #38241b;
+      border-radius: 0 0 55% 55%;
+    }
+
+    .eyelid-bottom {
+      bottom: -2px;
+      height: 46%;
+      border-top: 2px solid #52382c;
+      border-radius: 55% 55% 0 0;
+    }
+
+    /* عندما يفتح القفل (الرقم 89) تنفتح الجفون بالكامل */
+    .doll-face.unlocked .eyelid-top {
+      height: 8%;
+    }
+
+    .doll-face.unlocked .eyelid-bottom {
+      height: 6%;
+    }
+
+    .doll-face.unlocked .iris {
+      transform: scale(1.1);
+    }
+
+    /* أنف خزفي ناعم وشفتان */
+    .nose {
+      width: 12px;
+      height: 22px;
+      margin: 14px auto 12px;
+      border-right: 2px solid rgba(90, 64, 52, 0.42);
+      border-bottom: 2px solid rgba(90, 64, 52, 0.42);
+      border-radius: 0 0 10px 0;
+      transform: rotate(12deg);
+    }
+
+    .lips-area {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+      position: relative;
+      z-index: 2;
+    }
+
+    .lips {
+      width: 72px;
+      height: 24px;
+      border-radius: 36px;
+      background: radial-gradient(circle at 50% 35%, #b86c66 0%, #7d3d3a 85%);
+      box-shadow:
+        inset 0 3px 5px rgba(255, 220, 215, 0.3),
+        0 3px 8px rgba(58, 41, 33, 0.35);
+      position: relative;
+      transition: transform 0.35s ease;
+    }
+
+    .lips::after {
+      content: "";
+      position: absolute;
+      left: 8px;
+      right: 8px;
+      top: 52%;
+      height: 1.5px;
+      background: rgba(42, 16, 15, 0.75);
+      border-radius: 50%;
+    }
+
+    .doll-face.unlocked .lips {
+      transform: scale(1.06, 0.9);
+    }
+
+    /* زر الفتح والنتيجة (hi) */
+    .controls {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+      width: 100%;
+      max-width: 240px;
+    }
+
+    .unlock-btn {
+      width: 100%;
+      padding: 9px 14px;
+      border-radius: 999px;
+      border: 1px solid rgba(58, 41, 33, 0.45);
+      background: rgba(58, 41, 33, 0.16);
+      color: var(--crevice);
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .unlock-btn:hover {
+      background: rgba(58, 41, 33, 0.28);
+    }
+
+    .secret-word {
+      min-height: 40px;
+      width: 100%;
+      border-radius: 12px;
+      background: rgba(24, 16, 13, 0.72);
+      border: 1px solid rgba(255, 245, 232, 0.16);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: "Courier New", Courier, monospace;
+      font-size: 1.45rem;
+      font-weight: 800;
+      letter-spacing: 0.22em;
+      color: rgba(239, 227, 213, 0.45);
+      transition: all 0.35s ease;
+    }
+
+    .doll-face.unlocked .secret-word {
+      color: #fffdf9;
+      background: rgba(30, 45, 61, 0.88);
+      border-color: rgba(255, 253, 249, 0.55);
+      text-shadow: 0 0 16px rgba(255, 253, 249, 0.65);
+    }
+
+    .footer-note {
+      margin-top: 18px;
+      font-size: 0.78rem;
+      color: #8c7f75;
+      text-align: center;
+      line-height: 1.6;
+    }
+  </style>
+</head>
+<body>
+  <div class="header-label">404 Walls // Doll Eyes Lock</div>
+
+  <div class="doll-face" id="dollFace" title="Click the doll or eyes to open">
+    <div class="brows">
+      <div class="brow left"></div>
+      <div class="brow right"></div>
+    </div>
+
+    <div class="eyes-row" id="eyesRow"></div>
+
+    <div class="nose"></div>
+
+    <div class="lips-area">
+      <div class="lips"></div>
+      <div class="controls">
+        <button type="button" class="unlock-btn" id="openBtn">Open Eyes</button>
+        <div class="secret-word" id="secretWord">••</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="footer-note">
+    Scroll, drag up/down, or use ▲ / ▼ on each eye (0–9).<br />
+    Set left = 8 and right = 9, then click to open.
+  </div>
+
+  <script>
+    const TARGET_LEFT = 8;
+    const TARGET_RIGHT = 9;
+
+    const eyesRow = document.getElementById("eyesRow");
+    const dollFace = document.getElementById("dollFace");
+    const openBtn = document.getElementById("openBtn");
+    const secretWord = document.getElementById("secretWord");
+
+    const eyeValues = [0, 0];
+    const digitEls = [];
+
+    let audioCtx = null;
+    function playTick(freq = 560, duration = 0.04) {
+      try {
+        if (!audioCtx) {
+          audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        }
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = "sine";
+        osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+        gain.gain.setValueAtTime(0.07, audioCtx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + duration);
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start();
+        osc.stop(audioCtx.currentTime + duration);
+      } catch (_) {}
+    }
+
+    function resetIfModified() {
+      if (dollFace.classList.contains("unlocked")) {
+        dollFace.classList.remove("unlocked");
+        secretWord.textContent = "••";
+      }
+    }
+
+    function stepEye(index, delta) {
+      eyeValues[index] = (eyeValues[index] + delta + 10) % 10;
+      digitEls[index].textContent = eyeValues[index];
+      playTick(delta > 0 ? 660 : 480, 0.04);
+      resetIfModified();
+    }
+
+    const eyeLabels = ["Left Eye", "Right Eye"];
+
+    for (let i = 0; i < 2; i++) {
+      const unit = document.createElement("div");
+      unit.className = "eye-unit";
+
+      const upBtn = document.createElement("button");
+      upBtn.type = "button";
+      upBtn.className = "dial-arrow";
+      upBtn.setAttribute("aria-label", `${eyeLabels[i]} up`);
+      upBtn.textContent = "▲";
+      upBtn.addEventListener("click", (e) => {
+        e.stopPropagation();
+        stepEye(i, 1);
+      });
+
+      const socket = document.createElement("div");
+      socket.className = "eye-socket";
+      socket.setAttribute("aria-label", `${eyeLabels[i]} dial`);
+
+      const eyelidTop = document.createElement("div");
+      eyelidTop.className = "eyelid-top";
+
+      const eyelidBottom = document.createElement("div");
+      eyelidBottom.className = "eyelid-bottom";
+
+      const glint1 = document.createElement("span");
+      glint1.className = "glass-glint";
+
+      const glint2 = document.createElement("span");
+      glint2.className = "glass-glint-sm";
+
+      const irisGroup = document.createElement("div");
+      irisGroup.className = "iris-group";
+
+      const iris = document.createElement("div");
+      iris.className = "iris";
+
+      const digitEl = document.createElement("span");
+      digitEl.className = "eye-digit";
+      digitEl.textContent = eyeValues[i];
+
+      iris.appendChild(digitEl);
+      irisGroup.appendChild(iris);
+      socket.append(eyelidTop, irisGroup, glint1, glint2, eyelidBottom);
+
+      socket.addEventListener(
+        "wheel",
+        (e) => {
+          e.preventDefault();
+          e.stopPropagation();
+          stepEye(i, e.deltaY < 0 ? 1 : -1);
+        },
+        { passive: false }
+      );
+
+      let startY = null;
+      socket.addEventListener("pointerdown", (e) => {
+        e.stopPropagation();
+        startY = e.clientY;
+        socket.setPointerCapture(e.pointerId);
+      });
+
+      socket.addEventListener("pointermove", (e) => {
+        if (startY === null) return;
+        const diff = startY - e.clientY;
+        if (Math.abs(diff) >= 18) {
+          stepEye(i, diff > 0 ? 1 : -1);
+          startY = e.clientY;
+        }
+      });
+
+      socket.addEventListener("pointerup", () => {
+        startY = null;
+      });
+
+      const downBtn = document.createElement("button");
+      downBtn.type = "button";
+      downBtn.className = "dial-arrow";
+      downBtn.setAttribute("aria-label", `${eyeLabels[i]} down`);
+      downBtn.textContent = "▼";
+      downBtn.addEventListener("click", (e) => {
+        e.stopPropagation();
+        stepEye(i, -1);
+      });
+
+      unit.append(upBtn, socket, downBtn);
+      eyesRow.appendChild(unit);
+      digitEls.push(digitEl);
+    }
+
+    function checkEyesUnlock() {
+      if (eyeValues[0] === TARGET_LEFT && eyeValues[1] === TARGET_RIGHT) {
+        dollFace.classList.remove("shake");
+        dollFace.classList.add("unlocked");
+        secretWord.textContent = "hi";
+        playTick(740, 0.08);
+        setTimeout(() => playTick(980, 0.14), 90);
+      } else {
+        dollFace.classList.remove("unlocked");
+        secretWord.textContent = "••";
+        playTick(220, 0.09);
+        dollFace.classList.remove("shake");
+        void dollFace.offsetWidth;
+        dollFace.classList.add("shake");
+      }
+    }
+
+    dollFace.addEventListener("click", checkEyesUnlock);
+    openBtn.addEventListener("click", (e) => {
+      e.stopPropagation();
+      checkEyesUnlock();
+    });
+  </script>
+</body>
+</html>
