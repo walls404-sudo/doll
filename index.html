@@ -38,47 +38,30 @@
       gap: 14px;
     }
 
-    .photo-box {
+    /* خلفية الصورة الثابتة */
+    .bg-frame {
       position: relative;
       width: 340px;
       max-width: 92vw;
+      aspect-ratio: 3 / 4;
       border-radius: 10px;
       overflow: hidden;
-      cursor: pointer;
+      background-color: #09090a;
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
       box-shadow: 0 24px 55px rgba(0, 0, 0, 0.95);
-      transition: transform 0.2s ease, box-shadow 0.35s ease;
+      border: 1px solid #24201d;
     }
 
-    .photo-box:active {
-      transform: scale(0.99);
-    }
-
-    .photo-box.shake {
-      animation: shakeAnim 0.35s ease;
-    }
-
-    .photo-box.unlocked {
+    .bg-frame.unlocked {
       box-shadow:
-        0 0 28px rgba(126, 226, 159, 0.28),
+        0 0 26px rgba(126, 226, 159, 0.28),
         0 24px 55px rgba(0, 0, 0, 0.95);
     }
 
-    @keyframes shakeAnim {
-      0%, 100% { transform: translateX(0); }
-      20% { transform: translateX(-7px); }
-      40% { transform: translateX(7px); }
-      60% { transform: translateX(-5px); }
-      80% { transform: translateX(5px); }
-    }
-
-    .photo-box img {
-      width: 100%;
-      height: auto;
-      display: block;
-    }
-
-    /* موضع كل عين فوق صورة الدمية */
-    .eye-slot {
+    /* العنصر المتحرك هو العينان فقط */
+    .eye-node {
       position: absolute;
       top: 46.8%;
       transform: translate(-50%, -50%);
@@ -86,43 +69,43 @@
       flex-direction: column;
       align-items: center;
       gap: 2px;
-      z-index: 3;
+      z-index: 2;
     }
 
-    .eye-slot.left {
+    .eye-node.left {
       left: 39.2%;
     }
 
-    .eye-slot.right {
+    .eye-node.right {
       left: 62.6%;
     }
 
-    .step-btn {
-      width: 28px;
-      height: 15px;
+    .eye-step {
+      width: 26px;
+      height: 14px;
       border: 1px solid rgba(255, 250, 242, 0.35);
       border-radius: 4px;
-      background: rgba(10, 10, 12, 0.72);
+      background: rgba(10, 10, 12, 0.75);
       color: #fff;
-      font-size: 0.58rem;
+      font-size: 0.55rem;
       line-height: 1;
       cursor: pointer;
       padding: 0;
     }
 
-    .step-btn:hover {
-      background: rgba(25, 25, 28, 0.92);
+    .eye-step:hover {
+      background: rgba(28, 28, 32, 0.95);
     }
 
-    .eye-dial {
+    .eye-roller {
       width: 44px;
       height: 28px;
       border-radius: 50%;
-      background: radial-gradient(circle at 50% 45%, rgba(16, 48, 74, 0.88), rgba(6, 14, 22, 0.94));
-      border: 1.5px solid rgba(255, 255, 255, 0.45);
+      background: radial-gradient(circle at 50% 45%, rgba(16, 48, 74, 0.88), rgba(6, 14, 22, 0.96));
+      border: 1.5px solid rgba(255, 255, 255, 0.48);
       box-shadow:
-        inset 0 2px 6px rgba(0, 0, 0, 0.9),
-        0 0 8px rgba(0, 0, 0, 0.75);
+        inset 0 2px 6px rgba(0, 0, 0, 0.92),
+        0 0 8px rgba(0, 0, 0, 0.8);
       display: flex;
       align-items: center;
       justify-content: center;
@@ -131,15 +114,20 @@
       font-weight: 800;
       color: #ffffff;
       cursor: ns-resize;
-      text-shadow: 0 1px 4px rgba(0, 0, 0, 0.95);
-      transition: border-color 0.25s ease, box-shadow 0.25s ease;
+      transition: transform 0.14s ease, border-color 0.25s ease;
     }
 
-    .photo-box.unlocked .eye-dial {
+    .eye-roller.spin-up {
+      transform: translateY(-2px) scale(1.06);
+    }
+
+    .eye-roller.spin-down {
+      transform: translateY(2px) scale(1.06);
+    }
+
+    .bg-frame.unlocked .eye-roller {
       border-color: #7ee29f;
-      box-shadow:
-        0 0 12px rgba(126, 226, 159, 0.55),
-        inset 0 2px 6px rgba(0, 0, 0, 0.85);
+      box-shadow: 0 0 12px rgba(126, 226, 159, 0.55);
     }
 
     .controls {
@@ -186,7 +174,7 @@
       transition: all 0.3s ease;
     }
 
-    .photo-box.unlocked + .controls .reveal {
+    .bg-frame.unlocked + .controls .reveal {
       border-style: solid;
       border-color: rgba(126, 226, 159, 0.65);
       background: rgba(126, 226, 159, 0.1);
@@ -206,19 +194,17 @@
   <div class="title">404 Walls // Doll Eyes Lock</div>
 
   <div class="wrapper">
-    <div class="photo-box" id="photoBox" title="Click to open">
-      <img id="dollImg" src="1000073678_2.jpg" alt="Cracked Doll" />
-
-      <div class="eye-slot left">
-        <button type="button" class="step-btn" id="lUp" aria-label="Left eye up">▲</button>
-        <div class="eye-dial" id="dialLeft">0</div>
-        <button type="button" class="step-btn" id="lDown" aria-label="Left eye down">▼</button>
+    <div class="bg-frame" id="bgFrame">
+      <div class="eye-node left">
+        <button type="button" class="eye-step" id="lUp" aria-label="Left eye up">▲</button>
+        <div class="eye-roller" id="eyeLeft">0</div>
+        <button type="button" class="eye-step" id="lDown" aria-label="Left eye down">▼</button>
       </div>
 
-      <div class="eye-slot right">
-        <button type="button" class="step-btn" id="rUp" aria-label="Right eye up">▲</button>
-        <div class="eye-dial" id="dialRight">0</div>
-        <button type="button" class="step-btn" id="rDown" aria-label="Right eye down">▼</button>
+      <div class="eye-node right">
+        <button type="button" class="eye-step" id="rUp" aria-label="Right eye up">▲</button>
+        <div class="eye-roller" id="eyeRight">0</div>
+        <button type="button" class="eye-step" id="rDown" aria-label="Right eye down">▼</button>
       </div>
     </div>
 
@@ -226,21 +212,27 @@
       <button type="button" class="open-btn" id="openBtn">Press to Open</button>
       <div class="reveal" id="revealBox">••</div>
       <div class="tip">
-        Scroll, drag up/down, or click ▲ / ▼ on each eye (0–9).<br />
-        Set left = <strong>8</strong> and right = <strong>9</strong>, then click to open.
+        Only the eyes move (scroll, drag, or ▲ / ▼).<br />
+        Set left = <strong>8</strong> and right = <strong>9</strong>, then press Open.
       </div>
     </div>
   </div>
 
   <script>
+    const BG_IMAGE_URL = "https://pin.it/1IlY234yH";
+
     const TARGET = [8, 9];
     const digits = [0, 0];
 
-    const photoBox = document.getElementById("photoBox");
-    const dialLeft = document.getElementById("dialLeft");
-    const dialRight = document.getElementById("dialRight");
+    const bgFrame = document.getElementById("bgFrame");
+    const eyeLeft = document.getElementById("eyeLeft");
+    const eyeRight = document.getElementById("eyeRight");
     const openBtn = document.getElementById("openBtn");
     const revealBox = document.getElementById("revealBox");
+
+    if (BG_IMAGE_URL.trim()) {
+      bgFrame.style.backgroundImage = `url("${BG_IMAGE_URL.trim()}")`;
+    }
 
     let audioCtx = null;
     function playTick(freq = 540, dur = 0.04) {
@@ -259,31 +251,35 @@
       } catch (_) {}
     }
 
-    function updateView() {
-      dialLeft.textContent = digits[0];
-      dialRight.textContent = digits[1];
-      if (photoBox.classList.contains("unlocked")) {
-        photoBox.classList.remove("unlocked");
+    function updateEyes() {
+      eyeLeft.textContent = digits[0];
+      eyeRight.textContent = digits[1];
+      if (bgFrame.classList.contains("unlocked")) {
+        bgFrame.classList.remove("unlocked");
         revealBox.textContent = "••";
       }
     }
 
-    function stepDigit(index, delta) {
+    function moveEye(index, delta) {
+      const el = index === 0 ? eyeLeft : eyeRight;
       digits[index] = (digits[index] + delta + 10) % 10;
       playTick(delta > 0 ? 640 : 450, 0.038);
-      updateView();
+      updateEyes();
+
+      el.classList.remove("spin-up", "spin-down");
+      void el.offsetWidth;
+      el.classList.add(delta > 0 ? "spin-up" : "spin-down");
+      setTimeout(() => el.classList.remove("spin-up", "spin-down"), 140);
     }
 
-    function bindDial(el, index) {
+    function attachEyeInteraction(el, index) {
       el.addEventListener("wheel", (e) => {
         e.preventDefault();
-        e.stopPropagation();
-        stepDigit(index, e.deltaY < 0 ? 1 : -1);
+        moveEye(index, e.deltaY < 0 ? 1 : -1);
       }, { passive: false });
 
       let startY = null;
       el.addEventListener("pointerdown", (e) => {
-        e.stopPropagation();
         startY = e.clientY;
         el.setPointerCapture(e.pointerId);
       });
@@ -292,7 +288,7 @@
         if (startY === null) return;
         const diff = startY - e.clientY;
         if (Math.abs(diff) >= 16) {
-          stepDigit(index, diff > 0 ? 1 : -1);
+          moveEye(index, diff > 0 ? 1 : -1);
           startY = e.clientY;
         }
       });
@@ -302,35 +298,25 @@
       });
     }
 
-    bindDial(dialLeft, 0);
-    bindDial(dialRight, 1);
+    attachEyeInteraction(eyeLeft, 0);
+    attachEyeInteraction(eyeRight, 1);
 
-    document.getElementById("lUp").addEventListener("click", (e) => { e.stopPropagation(); stepDigit(0, 1); });
-    document.getElementById("lDown").addEventListener("click", (e) => { e.stopPropagation(); stepDigit(0, -1); });
-    document.getElementById("rUp").addEventListener("click", (e) => { e.stopPropagation(); stepDigit(1, 1); });
-    document.getElementById("rDown").addEventListener("click", (e) => { e.stopPropagation(); stepDigit(1, -1); });
+    document.getElementById("lUp").addEventListener("click", () => moveEye(0, 1));
+    document.getElementById("lDown").addEventListener("click", () => moveEye(0, -1));
+    document.getElementById("rUp").addEventListener("click", () => moveEye(1, 1));
+    document.getElementById("rDown").addEventListener("click", () => moveEye(1, -1));
 
-    function checkUnlock() {
+    openBtn.addEventListener("click", () => {
       if (digits[0] === TARGET[0] && digits[1] === TARGET[1]) {
-        photoBox.classList.remove("shake");
-        photoBox.classList.add("unlocked");
+        bgFrame.classList.add("unlocked");
         revealBox.textContent = "hi";
         playTick(760, 0.08);
         setTimeout(() => playTick(1020, 0.14), 85);
       } else {
-        photoBox.classList.remove("unlocked");
+        bgFrame.classList.remove("unlocked");
         revealBox.textContent = "••";
         playTick(210, 0.09);
-        photoBox.classList.remove("shake");
-        void photoBox.offsetWidth;
-        photoBox.classList.add("shake");
       }
-    }
-
-    photoBox.addEventListener("click", checkUnlock);
-    openBtn.addEventListener("click", (e) => {
-      e.stopPropagation();
-      checkUnlock();
     });
   </script>
 </body>
